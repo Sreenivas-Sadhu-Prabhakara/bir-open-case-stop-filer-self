@@ -19,7 +19,7 @@
   var ONE = "One source only: check current rules.";
 
   var RULES = {
-    version: "rules-2026-12-22",
+    version: "rules-2026-12-29",
     checked: "2026-12-22",
     /* Periods that begin before this date are NOT checked (see README: the 2023 and earlier
        rules could not be confirmed, and they included monthly returns and the yearly fee). */
@@ -104,14 +104,15 @@
     },
 
     abatement: {
-      name: "One-time abatement for micro taxpayers (RR 4-2026, RMC 84-2026)",
+      name: "One-time abatement for micro taxpayers (RR 4-2026 as amended by RR 8-2026, RMC 84-2026)",
       perYearCentavos: 500000,       // PHP 5,000 per taxable year
       ceilingCentavos: 8000000,      // PHP 80,000 unpaid basic tax + compromise penalties per year
       openAt: "2025-12-31",          // open cases that existed at this date
-      applyBy: "2026-12-31",         // Form 2121; no extension found as of 22 Dec 2026
+      applyBy: "2027-06-30",         // Form 2121, at the RDO; RR 8-2026 (21 Dec 2026) moved it from 2026-12-31
+      micro: "classed as micro in the BIR's records at 31 December 2025",
       form: "2121",
       source: "https://www.aureadalaw.com/post/bir-rr-no-4-2026-p5-000-one-time-tax-abatement-for-micro-taxpayers-until-dec-31",
-      confidence: "Law-firm notes on the BIR issuances, confirmed by a second reader 22 Dec 2026."
+      confidence: "Law-firm notes on the BIR issuances, read again 29 Dec 2026. The extension to 30 June 2027 (RR 8-2026, 21 Dec 2026) is also reported by Manila Bulletin, 22 Dec 2026; the RR text itself was not opened."
     },
 
     /* Shown, never computed: this tool does not estimate penalties. */

@@ -166,12 +166,12 @@
     var t = {
       closed: "The application window closed on " + O.human(A.applyBy) + ", unless the BIR has extended it. Check with your RDO.",
       none: "No tax year with a likely gap due on or before 31 December 2025 was found among the returns listed.",
-      noSize: "Choose your taxpayer size above: the abatement is for micro taxpayers only.",
-      notMicro: "For micro taxpayers only (gross sales below PHP 3 million a year). You chose a larger size, so it does not apply.",
+      noSize: "Choose your taxpayer size above: the abatement is for taxpayers " + A.micro + ".",
+      notMicro: "For taxpayers " + A.micro + " (gross sales below PHP 3 million a year). You chose a larger size: it applies only if the BIR still had you as micro at that date.",
       open: ""
     }[a.status];
     if (a.status === "open") {
-      t = "Tax year(s) with likely gaps due on or before 31 December 2025: " + a.years.join(", ") + ". A micro taxpayer may clear the open cases of a taxable year for " +
+      t = "Tax year(s) with likely gaps due on or before 31 December 2025: " + a.years.join(", ") + ". A taxpayer " + A.micro + " may clear the open cases of a taxable year for " +
         O.fmtPHP(A.perYearCentavos) + " if the unpaid basic tax plus compromise penalties for that year is " + O.fmtPHP(A.ceilingCentavos) +
         " or less. Apply on Form " + A.form + " by " + O.human(A.applyBy) + ". If every year listed qualifies: " + a.years.length + " × " +
         O.fmtPHP(A.perYearCentavos) + " = " + O.fmtPHP(a.amountCentavos) + ". This tool cannot tell whether a year qualifies.";

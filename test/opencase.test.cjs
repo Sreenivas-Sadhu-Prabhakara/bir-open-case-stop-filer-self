@@ -149,7 +149,7 @@ test("fiscal-year corporation: quarters and annual return follow the fiscal year
   assert.equal(of(r, "1601-C")[0].period, "July 2024");
 });
 
-test("abatement pointer: micro only, gaps due by 31 Dec 2025 only, closed after 31 Dec 2026", () => {
+test("abatement pointer: micro only, gaps due by 31 Dec 2025 only, closed after 30 Jun 2027 (RR 8-2026)", () => {
   const r = O.derive(example(), {}, TODAY);
   const a = O.abatement(r, "micro");
   assert.equal(a.status, "open");
@@ -158,7 +158,11 @@ test("abatement pointer: micro only, gaps due by 31 Dec 2025 only, closed after 
   assert.equal(O.fmtPHP(a.amountCentavos), "₱5,000.00");
   assert.equal(O.abatement(r, "small").status, "notMicro");
   assert.equal(O.abatement(r, "").status, "noSize");
-  assert.equal(O.abatement(O.derive(example(), {}, "2027-01-01"), "micro").status, "closed");
+  // review: RR 8-2026 moved the deadline from 31 Dec 2026; in January 2027 the window is still open
+  assert.equal(O.RULES.abatement.applyBy, "2027-06-30");
+  assert.equal(O.abatement(O.derive(example(), {}, "2027-01-05"), "micro").status, "open");
+  assert.equal(O.abatement(O.derive(example(), {}, "2027-06-30"), "micro").status, "open");
+  assert.equal(O.abatement(O.derive(example(), {}, "2027-07-01"), "micro").status, "closed");
   // every 2025-due return ticked: no year left
   const filed = {}; r.items.filter((i) => i.due <= "2025-12-31").forEach((i) => { filed[i.id] = true; });
   assert.equal(O.abatement(O.derive(example(), filed, TODAY), "micro").status, "none");
@@ -175,4 +179,11 @@ test("CSV: disclaimer row first, every item, quoting", () => {
   assert.match(lines[0], /^"?Draft self-check as of 2026-12-29/);
   assert.equal(lines.length, 2 + r.items.length);
   assert.ok(lines.some((l) => l.includes('"Annual information return on compensation withheld, with alphalist"')));
+});
+
+test("abatement wording: micro is the BIR's classification at 31 Dec 2025, so a larger size today is not a flat no", () => {
+  const app = require("fs").readFileSync(require("path").join(__dirname, "../assets/app.js"), "utf8");
+  assert.match(O.RULES.abatement.micro, /31 December 2025/);
+  assert.ok(!app.includes("so it does not apply"), "notMicro must not rule the abatement out flatly");
+  assert.ok(app.includes("A.micro"), "the notes use the classification date from rules.js");
 });

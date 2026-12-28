@@ -21,8 +21,8 @@ businesses in India and the Philippines
 4. You tick each return you have proof of filing. Every return whose due date has passed and is not
    ticked is a **likely gap**. For an individual on the 8% option, 2551Q is marked **check with your
    RDO** instead: it is not owed, but the BIR system may still expect it while the COR lists percentage tax.
-5. For micro taxpayers it points to the **one-time abatement** (RR 4-2026), listing the tax years
-   with gaps due by 31 December 2025, until the window closes on 31 December 2026.
+5. For micro taxpayers it points to the **one-time abatement** (RR 4-2026 as amended by RR 8-2026),
+   listing the tax years with gaps due by 31 December 2025, until the window closes on 30 June 2027.
 6. **Download CSV** and **Print / Save PDF** give you the list to take to your RDO or bookkeeper.
 
 ### Worked example (made up)
@@ -69,7 +69,7 @@ All of them live in one file, `assets/rules.js`, each with its source. The page 
 | 2551M, 1601-E, 1601-F | no longer filed; their end dates were not checked, so they are only named | Aureada Law calendar above |
 | Zero returns | every period of every tax type on the COR expects a return, even with no activity | [respicio.ph commentary](https://www.respicio.ph/commentaries/bir-open-cases-in-the-philippines-how-to-resolve-and-close-them) (29 Dec 2026) |
 | 8% option | no percentage tax return is owed; the COR may still list it | NIRC Sec. 24(A) and Sec. 116 as amended by RA 10963, RR 8-2018, as cited by the [BIR deadline calendar](https://sreenivas-sadhu-prabhakara.github.io/bir-deadline-calendar-by-taxpayer-type/) tool |
-| One-time micro abatement (RR 4-2026, RMC 84-2026) | PHP 5,000 per taxable year, if basic tax plus compromise penalties for that year is PHP 80,000 or less; open cases existing at 31 Dec 2025; apply by 31 Dec 2026 on Form 2121 | [Aureada Law on RR 4-2026](https://www.aureadalaw.com/post/bir-rr-no-4-2026-p5-000-one-time-tax-abatement-for-micro-taxpayers-until-dec-31) (22 Dec 2026, confirmed by a second reader) |
+| One-time micro abatement (RR 4-2026 as amended by RR 8-2026, RMC 84-2026) | PHP 5,000 per taxable year, if basic tax plus compromise penalties for that year is PHP 80,000 or less; returns due on or before 31 Dec 2025; for taxpayers the BIR had classed as micro at 31 Dec 2025; apply at the RDO on Form 2121 by 30 June 2027 (RR 8-2026 of 21 Dec 2026 moved it from 31 Dec 2026) | [Aureada Law on RR 4-2026](https://www.aureadalaw.com/post/bir-rr-no-4-2026-p5-000-one-time-tax-abatement-for-micro-taxpayers-until-dec-31) (read 29 Dec 2026); extension also in [Manila Bulletin, 22 Dec 2026](https://mb.com.ph/2026/12/22/bir-extends-micro-taxpayer-abatement-program-through-june-2027) (headline read; RR text not opened) |
 | Penalty rates (shown, not computed) | surcharge 10% micro/small, 25% others, 50% after notice; interest 6% / 12% a year | [Aureada Law on missed deadlines](https://www.aureadalaw.com/post/what-happens-if-you-miss-a-bir-filing-deadline-in-the-philippines) (22 Dec 2026) |
 | Taxpayer size | micro below PHP 3M; small 3M to below 20M; medium 20M to below 1B; large 1B and up | [RA 11976](https://lawphil.net/statutes/repacts/ra2024/ra_11976_2024.html) |
 | Closure | Form 1905 with a fixed document list; penalties stop once the filing is complete | [Aureada Law on RMC 47-2026](https://www.aureadalaw.com/post/bir-rmc-no-47-2026-closing-a-business-in-the-philippines-just-got-easier-but-not-automatic) |
