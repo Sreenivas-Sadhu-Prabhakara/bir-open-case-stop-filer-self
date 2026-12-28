@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>BIR open-case / stop-filer self-audit · Open MSME</title>
+  <meta name="description" content="From your BIR registration date and the tax types on your COR, list every return you should have filed since 2024 and the likely open cases to clear. Runs in your browser; nothing is sent anywhere.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="BIR open-case / stop-filer self-audit · Open MSME">
+  <meta property="og:description" content="List every BIR return your registration expects since 2024, tick what you filed, and see the likely open cases to clear.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">BIR open-case check</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Tax · Philippines</div>
+        <h1>BIR open-case / stop-filer self-audit</h1>
+        <p class="lede">From your registration date and the tax types on your Certificate of Registration, list every return the BIR expects from you since 1 January 2024. Tick what you filed, and see the likely open cases to clear.</p>
+        <div class="who">
+          <span class="pill">Sole proprietors &amp; small corporations</span>
+          <span class="pill reg">Runs in your browser, sends nothing</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card" aria-labelledby="h-reg">
+          <h2 id="h-reg">Your registration</h2>
+          <p class="small">Copy these from your Certificate of Registration (BIR Form 2303). The tool does not ask for your name or TIN.</p>
+
+          <div class="row2">
+            <div class="field">
+              <label for="entity">You are</label>
+              <select id="entity">
+                <option value="">Choose…</option>
+                <option value="individual">Individual: self-employed or professional</option>
+                <option value="corp">Corporation or partnership</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="registered">BIR registration date</label>
+              <div class="inp"><input type="date" id="registered" min="1900-01-01"></div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field" id="fy-field" hidden>
+              <label for="fyEnd">Taxable year ends in</label>
+              <select id="fyEnd"></select>
+            </div>
+            <div class="field">
+              <label for="size">Taxpayer size <span class="hint">by yearly gross sales, RA 11976</span></label>
+              <select id="size"><option value="">Not chosen</option></select>
+            </div>
+          </div>
+
+          <fieldset class="checks">
+            <legend>Tax types on your COR</legend>
+            <p class="small">Tick every tax type your COR lists, even ones you never used. The BIR expects a return for each of them every period, including periods with no sales (a zero return).</p>
+            <div id="types"></div>
+          </fieldset>
+
+          <label class="chk" id="eight-row" hidden>
+            <input type="checkbox" id="eightPct">
+            <span>I am on the 8% income tax option
+              <span class="hint">Then 2551Q is not owed, but if your COR still lists percentage tax the BIR system may still expect it. Those returns are marked "check with RDO".</span></span>
+          </label>
+        </section>
+
+        <section class="card sticky" aria-labelledby="h-res">
+          <h2 id="h-res">Result</h2>
+          <p class="err" id="err" role="alert"></p>
+          <div class="result-primary">
+            <div class="k">Likely open cases to clear</div>
+            <div class="v" id="r-gaps">—</div>
+            <div class="sub" id="r-sub">Fill in your registration to start.</div>
+          </div>
+          <div id="notices"></div>
+          <table class="breakdown" id="r-table" hidden>
+            <tbody>
+              <tr><td>Due before today</td><td class="num" id="r-due"></td></tr>
+              <tr><td>Likely gaps: not ticked as filed</td><td class="num" id="r-gap"></td></tr>
+              <tr><td>Check with your RDO (8% option)</td><td class="num" id="r-check"></td></tr>
+              <tr><td>Ticked as filed by you</td><td class="num" id="r-filed"></td></tr>
+              <tr><td>Due today</td><td class="num" id="r-today"></td></tr>
+              <tr><td>Not due yet</td><td class="num" id="r-up"></td></tr>
+            </tbody>
+          </table>
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+            <button class="btn ghost" id="csv" type="button">Download CSV</button>
+            <button class="btn ghost" id="reset" type="button">Clear saved data</button>
+          </div>
+          <p class="small" id="csv-msg" role="status"></p>
+          <p class="small">Draft self-check. Your ticks are your own claim; the BIR's records decide. Ask your Revenue District Office (RDO) for your open-case list before you pay anything.</p>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="h-list">
+        <h2 id="h-list">Returns you should have filed</h2>
+        <label class="chk"><input type="checkbox" id="onlyGaps"><span>Show only likely gaps</span></label>
+        <div id="list"><p class="small">Nothing yet: fill in your registration above.</p></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-clear">
+        <h2 id="h-clear">Clearing the gaps</h2>
+        <div id="abatement"></div>
+        <p id="penalties"></p>
+        <p id="zero"></p>
+        <p>Closing a business: penalties keep running until the BIR closes the registration. Closure needs Form 1905 with the BIR's document list (RMC 47-2026, <a href="https://www.aureadalaw.com/post/bir-rmc-no-47-2026-closing-a-business-in-the-philippines-just-got-easier-but-not-automatic">law-firm note</a>).</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-rules">
+        <h2 id="h-rules">Rules this tool uses</h2>
+        <p class="small" id="rules-note"></p>
+        <div class="scrollx" tabindex="0" role="region" aria-label="Rules table">
+          <table class="breakdown rules">
+            <thead><tr><th scope="col">Form</th><th scope="col">Tax type</th><th scope="col">Due</th><th scope="col">Applies to periods</th><th scope="col">Source</th></tr></thead>
+            <tbody id="rules"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>The BIR's system expects a return for every period of every tax type registered on your COR. When one does not arrive it becomes an <strong>open case</strong>, and a taxpayer whose returns stop coming is a <strong>stop-filer</strong>. These often surface only when you close the business, apply for a clearance, or are audited.</p>
+        <p>This tool walks every month, quarter and year from your registration date (or 1 January 2024, whichever is later) to today. For each tax type you ticked, it lists the returns due in that period and works out each due date, moved to the next working day when the date falls on a weekend or a fixed-date national holiday. A return whose due date has passed and that you have not ticked as filed is a <strong>likely gap</strong>.</p>
+        <details class="assumptions">
+          <summary>What it does not check</summary>
+          <ul>
+            <li><strong>Periods before 1 January 2024.</strong> Earlier years had the PHP 500 yearly registration fee (Form 0605, due 31 January) and other return rules this tool does not model. Old registration-fee items are a common open case.</li>
+            <li>Holidays set by yearly proclamation, local holidays and BIR deadline extensions. A return due within a few days of today may not be late yet.</li>
+            <li>eFPS staggered filing days: due dates here are the non-eFPS dates.</li>
+            <li>Documentary stamp tax, excise, capital gains and other one-time returns; summary lists of sales and purchases; Forms 2307 and 2316; books of accounts; local business permits.</li>
+            <li>Tax amounts and penalties. It does not compute them, and it never files anything.</li>
+          </ul>
+        </details>
+        <h2>Related Open MSME tools</h2>
+        <ul>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/bir-deadline-calendar-by-taxpayer-type/">BIR deadline calendar by taxpayer type</a>: the year ahead, with eFPS dates and a calendar export.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/ph-8pct-vs-graduated/">8% flat vs graduated rates decision tool</a>.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/p3m-vat-threshold-gross-receipts-monitor/">P3M VAT-threshold gross-receipts monitor</a>.</li>
+        </ul>
+        <div class="note">Your entries and ticks are kept only in this browser's local storage on this device. Anyone who can use this browser profile can read them. Nothing is sent anywhere, and other devices do not see them.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/rules.js"></script>
+  <script src="assets/opencase.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
